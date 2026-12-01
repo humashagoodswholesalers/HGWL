@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { SiteConfig } from '../types/site';
 import { QuoteModal } from './QuoteModal';
 import '../styles/site.css';
@@ -11,6 +12,7 @@ interface LandingPageProps {
 export const LandingPage: React.FC<LandingPageProps> = ({ config, onNavigateAdmin }) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [quoteProduct, setQuoteProduct] = useState('');
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -30,7 +32,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ config, onNavigateAdmi
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 90);
+      setScrolled(window.scrollY > 36);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -44,7 +46,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ config, onNavigateAdmi
     if (reduced || !('IntersectionObserver' in window)) return;
 
     const revealTargets = container.querySelectorAll<HTMLElement>(
-      '.about > *, .stats .w > div, .tile, .pc, .vc, .fc, .cl div, .pj .ph, .hd, .ctr, .cta, .why > .ph',
+      '.about > *, .stats .w > div, .tile, .pc, .vc, .fc, .cl-marquee, .pj .ph, .hd, .ctr, .cta, .why > .ph',
     );
     const io = new IntersectionObserver(
       (entries) => {
@@ -59,13 +61,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({ config, onNavigateAdmi
           }, 1300);
         });
       },
-      { threshold: 0.12 },
+      { threshold: 0.1 },
     );
 
     revealTargets.forEach((el) => {
       if (!el.parentNode) return;
       const idx = Array.prototype.indexOf.call(el.parentNode.children, el);
-      el.style.transitionDelay = `${(idx % 4) * 90}ms`;
+      el.style.transitionDelay = `${(idx % 4) * 80}ms`;
       el.classList.add('rv');
       io.observe(el);
     });
@@ -158,43 +160,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({ config, onNavigateAdmi
     return fallback;
   };
 
+  const clients = config.clientsSection.clients;
+
   return (
     <div ref={rootRef} className={`hgw-site${scrolled ? ' sc' : ''}`}>
-      <div className="w">
-        <div className="top">
-          <a className="brand" href="#top">
-            <img
-              src={config.brand.logoUrl || '/logo.jpg'}
-              alt={`${config.brand.name} logo`}
-              referrerPolicy="no-referrer"
-            />
-            <span className="bn">
-              <b>{config.brand.name}</b>
-              <em>{config.brand.subName}</em>
-            </span>
-          </a>
-          <div className="info">
-            <div>
-              <b>{config.contact.emailLabel}</b>
-              <a href={`mailto:${config.contact.email}`}>{config.contact.email}</a>
-            </div>
-            <div>
-              <b>{config.contact.phoneLabel}</b>
-              <a href={waHref} target="_blank" rel="noopener noreferrer">
-                {config.contact.phone}
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="navbar">
+      <header className="site-header">
         <div className="w">
-          <div className="nav">
-            <a className="nb" href="#top">
+          <div className="header-inner">
+            <a className="brand" href="#top" onClick={() => setMobileMenuOpen(false)}>
               <img
                 src={config.brand.logoUrl || '/logo.jpg'}
-                alt={`${config.brand.name} compact logo`}
+                alt={`${config.brand.name} logo`}
                 referrerPolicy="no-referrer"
               />
               <span className="bn">
@@ -202,50 +178,100 @@ export const LandingPage: React.FC<LandingPageProps> = ({ config, onNavigateAdmi
                 <em>{config.brand.subName}</em>
               </span>
             </a>
-            <nav>
+
+            <nav className="main-nav" aria-label="Primary Navigation">
               <a href="#top">Home</a>
               <a href="#about">About</a>
               <a href="#products">Products</a>
-              <a href="#why">Why us</a>
               <a href="#projects">Projects</a>
               <a href="#contact">Contact</a>
             </nav>
-            <div className="soc">
-              <a
-                href={safeHref(config.contact.facebookUrl, '#contact')}
-                target={config.contact.facebookUrl ? '_blank' : undefined}
-                rel={config.contact.facebookUrl ? 'noopener noreferrer' : undefined}
-                aria-label="Facebook"
+
+            <div className="header-actions">
+              <div className="soc">
+                <a
+                  className="soc-fb"
+                  href={safeHref(config.contact.facebookUrl, '#contact')}
+                  target={config.contact.facebookUrl ? '_blank' : undefined}
+                  rel={config.contact.facebookUrl ? 'noopener noreferrer' : undefined}
+                  aria-label="Facebook"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5H16.8V5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.5v3h2.6v8h3.4Z" />
+                  </svg>
+                </a>
+                <a
+                  className="soc-li"
+                  href={safeHref(config.contact.linkedinUrl, '#contact')}
+                  target={config.contact.linkedinUrl ? '_blank' : undefined}
+                  rel={config.contact.linkedinUrl ? 'noopener noreferrer' : undefined}
+                  aria-label="LinkedIn"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6.9 8.6a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8ZM5.3 19.5h3.2V9.9H5.3v9.6Zm5.2-9.6h3v1.3h.1c.4-.8 1.5-1.6 3-1.6 3.2 0 3.8 2.1 3.8 4.8v5.1h-3.2V15c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4v4.6h-3.2V9.9h-.2Z" />
+                  </svg>
+                </a>
+                <a
+                  className="soc-wa"
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 0 1 12 3.8Z" />
+                    <path d="M8.6 7.5c-.3 0-.7.2-.9.6-.3.5-.5 1.2-.1 2 .8 1.9 2.5 3.6 4.7 4.5.9.4 1.7.2 2.2-.3.3-.3.5-.7.4-.9l-1.6-.8c-.2-.1-.4 0-.5.1l-.5.6c-.1.1-.3.2-.5.1-.8-.3-1.7-1-2.2-1.9-.1-.2-.1-.4 0-.5l.4-.5c.1-.1.1-.3.1-.4l-.7-1.6c-.1-.2-.2-.3-.3-.3Z" />
+                  </svg>
+                </a>
+              </div>
+
+              <button
+                type="button"
+                className="menu-btn"
+                onClick={() => setMobileMenuOpen((v) => !v)}
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileMenuOpen}
               >
-                f
-              </a>
-              <a
-                href={safeHref(config.contact.linkedinUrl, '#contact')}
-                target={config.contact.linkedinUrl ? '_blank' : undefined}
-                rel={config.contact.linkedinUrl ? 'noopener noreferrer' : undefined}
-                aria-label="LinkedIn"
-              >
-                in
-              </a>
-              <a href={waHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                wa
-              </a>
+                {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
             </div>
           </div>
+
+          {mobileMenuOpen && (
+            <nav className="mobile-drawer" aria-label="Mobile Navigation">
+              <a className="m-link" href="#top" onClick={() => setMobileMenuOpen(false)}>
+                Home
+              </a>
+              <a className="m-link" href="#about" onClick={() => setMobileMenuOpen(false)}>
+                About
+              </a>
+              <a className="m-link" href="#products" onClick={() => setMobileMenuOpen(false)}>
+                Products
+              </a>
+              <a className="m-link" href="#projects" onClick={() => setMobileMenuOpen(false)}>
+                Projects
+              </a>
+              <a className="m-link" href="#contact" onClick={() => setMobileMenuOpen(false)}>
+                Contact
+              </a>
+            </nav>
+          )}
         </div>
-      </div>
+      </header>
 
       <div className="hero" id="top">
         {config.hero.videoUrl && (
-          <video
-            className="hv"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            src={config.hero.videoUrl}
-          />
+          <div className="hv-wrap">
+            <video
+              className="hv"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              src={config.hero.videoUrl}
+            />
+          </div>
         )}
         <div className="vo" />
         <div className="w">
@@ -442,16 +468,27 @@ export const LandingPage: React.FC<LandingPageProps> = ({ config, onNavigateAdmi
               </h2>
             </div>
           </div>
-          <div className="cl">
-            {config.clientsSection.clients.map((cl) => (
-              <div key={cl.id}>
-                {cl.logoUrl ? (
-                  <img src={cl.logoUrl} alt={cl.name} referrerPolicy="no-referrer" />
-                ) : (
-                  <span>{cl.name}</span>
-                )}
-              </div>
-            ))}
+          <div className="cl-marquee">
+            <div className="cl-track">
+              {clients.map((cl) => (
+                <div className="cl-card" key={`a-${cl.id}`}>
+                  {cl.logoUrl ? (
+                    <img src={cl.logoUrl} alt={cl.name} referrerPolicy="no-referrer" />
+                  ) : (
+                    <span>{cl.name}</span>
+                  )}
+                </div>
+              ))}
+              {clients.map((cl) => (
+                <div className="cl-card" key={`b-${cl.id}`} aria-hidden="true">
+                  {cl.logoUrl ? (
+                    <img src={cl.logoUrl} alt="" referrerPolicy="no-referrer" />
+                  ) : (
+                    <span>{cl.name}</span>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -496,7 +533,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ config, onNavigateAdmi
         <div className="w">
           <div className="cta">
             <div>
-              <span className="tag" style={{ color: '#fff' }}>
+              <span className="tag">
                 {config.ctaBanner.tag}
               </span>
               <h2>{config.ctaBanner.headline}</h2>
@@ -505,7 +542,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({ config, onNavigateAdmi
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <a
                 className="btn"
-                style={{ background: '#fff', color: 'var(--navy)' }}
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -514,7 +550,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ config, onNavigateAdmi
               </a>
               <button
                 type="button"
-                className="btn out"
+                className="btn out-dark"
                 onClick={() => openQuote('')}
               >
                 {config.ctaBanner.quoteCtaText}
@@ -589,7 +625,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ config, onNavigateAdmi
                   style={{
                     marginTop: '8px',
                     fontSize: '13px',
-                    color: newsletterStatus === 'error' ? '#ffb4a2' : '#d5def2',
+                    color: newsletterStatus === 'error' ? '#ffb4a2' : '#e6e0d8',
                   }}
                 >
                   {newsletterMsg}

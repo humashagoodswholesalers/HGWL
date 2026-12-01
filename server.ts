@@ -151,7 +151,7 @@ const DEFAULT_CONFIG = {
     headline: 'Proud to Be Part of Landmark Work',
     projects: [
       { id: 'proj-1', title: 'Rooppur Nuclear Power Plant', imageUrl: '', wide: true, gradient: '' },
-      { id: 'proj-2', title: 'Padma Bridge', imageUrl: '', wide: true, gradient: 'linear-gradient(135deg,#94B6DC,#202E65)' },
+      { id: 'proj-2', title: 'Padma Bridge', imageUrl: '', wide: true, gradient: 'linear-gradient(135deg,#433C36,#1E2024)' },
       { id: 'proj-3', title: 'Gallery photo', imageUrl: '', wide: false },
       { id: 'proj-4', title: 'Gallery photo', imageUrl: '', wide: false },
       { id: 'proj-5', title: 'Gallery photo', imageUrl: '', wide: false },
@@ -548,7 +548,7 @@ async function startServer() {
       const zipBuffer = await buildProjectZipBuffer();
       res.setHeader('Content-Type', 'application/zip');
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-      res.setHeader('Content-Disposition', 'attachment; filename="humasha-goods-cloudflare-ready-v6.zip"');
+      res.setHeader('Content-Disposition', 'attachment; filename="humasha-goods-cloudflare-ready-v7.zip"');
       res.setHeader('Content-Length', String(zipBuffer.length));
       res.send(zipBuffer);
     } catch (error) {

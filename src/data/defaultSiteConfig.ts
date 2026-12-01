@@ -221,7 +221,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
         title: 'Padma Bridge',
         imageUrl: '',
         wide: true,
-        gradient: 'linear-gradient(135deg,#94B6DC,#202E65)',
+        gradient: 'linear-gradient(135deg,#433C36,#1E2024)',
       },
       { id: 'proj-3', title: 'Gallery photo', imageUrl: '', wide: false },
       { id: 'proj-4', title: 'Gallery photo', imageUrl: '', wide: false },

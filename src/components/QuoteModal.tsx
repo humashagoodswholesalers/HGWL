@@ -138,7 +138,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-full bg-[#2C4B8E] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4172BE]"
+                className="rounded-full bg-[#1C1E24] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#F0642D]"
               >
                 Back to Site
               </button>
@@ -156,7 +156,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
         ) : (
           <>
             <div className="mb-5">
-              <span className="inline-block border-l-4 border-[#F0642D] pl-3 text-xs font-bold tracking-wide text-[#2C4B8E] uppercase dark:text-[#94B6DC]">
+              <span className="inline-block border-l-4 border-[#F0642D] pl-3 text-xs font-bold tracking-wide text-[#F0642D] uppercase">
                 Request Pricing
               </span>
               <h3 id="quote-modal-title" className="mt-1 text-2xl font-bold text-slate-900 dark:text-white">
@@ -260,7 +260,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   href={`https://wa.me/${cleanWa}?text=${waText}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2C4B8E] hover:underline dark:text-[#94B6DC]"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1C1E24] hover:underline dark:text-[#f4c49e]"
                 >
                   <MessageCircle className="h-4 w-4 text-[#25D366]" />
                   Prefer WhatsApp?
@@ -269,7 +269,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#F0642D] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2C4B8E] disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#F0642D] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1C1E24] disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" />
                   {submitting ? 'Sending...' : 'Submit Request'}
