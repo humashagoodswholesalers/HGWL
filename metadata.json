@@ -1,0 +1,6 @@
+{
+  "name": "Humasha Goods Wholesalers LLC",
+  "description": "Industrial tools, construction materials, and project supply from Dubai, UAE — complete with an editable Admin Panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

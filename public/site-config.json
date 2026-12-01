@@ -1,0 +1,215 @@
+{
+  "themeMode": "auto",
+  "brand": {
+    "name": "HUMASHA GOODS",
+    "subName": "WHOLESALERS LLC",
+    "logoUrl": "/logo.jpg",
+    "footerSummary": "Industrial tools, construction materials and project supply from Dubai, UAE."
+  },
+  "contact": {
+    "emailLabel": "Email support",
+    "email": "humashagoodswholesalersllc@gmail.com",
+    "phoneLabel": "Call or WhatsApp",
+    "phone": "+971 52 264 6668",
+    "whatsappNumber": "971522646668",
+    "address": "P.O. BOX 96234, DUBAI, UAE",
+    "facebookUrl": "",
+    "linkedinUrl": ""
+  },
+  "hero": {
+    "headline": "Supplying the Materials Behind Every Project",
+    "subtitle": "Dependable access to industrial tools, construction materials and project supply, from our base in Dubai.",
+    "primaryCtaText": "Get a Free Quote",
+    "secondaryCtaText": "View Products",
+    "videoUrl": "https://videos.pexels.com/video-files/26893828/12028859_1920_1080_24fps.mp4",
+    "highlights": [
+      {
+        "title": "Building Materials",
+        "description": "Panels, pipes, fasteners and more."
+      },
+      {
+        "title": "Industrial Tools",
+        "description": "Equipment for demanding site work."
+      }
+    ]
+  },
+  "about": {
+    "tag": "About Company",
+    "headline": "Connecting Project Teams With Reliable Supply",
+    "paragraphs": [
+      "HUMASHA GOODS WHOLESALERS LLC connects project teams with a focused range of industrial, construction and building materials.",
+      "We keep sourcing clear and practical, so your team gets the right product, with quick answers along the way."
+    ],
+    "ctaText": "More About Us",
+    "imageUrl": "",
+    "imagePlaceholder": "Photo: warehouse or site (upload in admin)",
+    "checklist": [
+      "Dependability",
+      "Responsiveness",
+      "Practical sourcing",
+      "Long-term relationships"
+    ]
+  },
+  "stats": [
+    { "id": "stat-1", "value": 9, "label": "Product families" },
+    { "id": "stat-2", "value": 2, "label": "Landmark projects" },
+    { "id": "stat-3", "value": 1, "label": "Dependable partner in Dubai" }
+  ],
+  "tilesSection": {
+    "tag": "What we supply",
+    "headline": "Whatever Your Project, We Are Your Supply Partner",
+    "tiles": [
+      { "id": "tile-1", "title": "Construction Materials", "href": "#products" },
+      { "id": "tile-2", "title": "Industrial Tools", "href": "#products" },
+      { "id": "tile-3", "title": "Safety Equipment", "href": "#products" },
+      { "id": "tile-4", "title": "Pipes & Electrical", "href": "#products" }
+    ]
+  },
+  "productsSection": {
+    "tag": "Our Products",
+    "headline": "Keeping Your Site Supplied With Confidence",
+    "ctaText": "Ask for Pricing",
+    "products": [
+      {
+        "id": "prod-1",
+        "title": "Building Materials",
+        "description": "Core materials for building, maintenance and site operations.",
+        "imageUrl": "",
+        "ctaLabel": "Learn More"
+      },
+      {
+        "id": "prod-2",
+        "title": "Sandwich Panel",
+        "description": "Panel solutions for practical, efficient project applications.",
+        "imageUrl": "",
+        "ctaLabel": "Learn More"
+      },
+      {
+        "id": "prod-3",
+        "title": "Fasteners",
+        "description": "Essential fastening products for construction and industrial work.",
+        "imageUrl": "",
+        "ctaLabel": "Learn More"
+      },
+      {
+        "id": "prod-4",
+        "title": "Fire Equipment",
+        "description": "Safety-focused equipment for responsible project environments.",
+        "imageUrl": "",
+        "ctaLabel": "Learn More"
+      },
+      {
+        "id": "prod-5",
+        "title": "Chemical Items",
+        "description": "Selected chemical items for industrial and construction needs.",
+        "imageUrl": "",
+        "ctaLabel": "Learn More"
+      },
+      {
+        "id": "prod-6",
+        "title": "DWT Tools",
+        "description": "Tools and equipment for demanding work across the site.",
+        "imageUrl": "",
+        "ctaLabel": "Learn More"
+      },
+      {
+        "id": "prod-7",
+        "title": "EPDM Rubber Items",
+        "description": "Durable rubber products for construction and industry.",
+        "imageUrl": "",
+        "ctaLabel": "Learn More"
+      },
+      {
+        "id": "prod-8",
+        "title": "HDPE Pipe & Fittings",
+        "description": "Pipe and fitting solutions for reliable installation.",
+        "imageUrl": "",
+        "ctaLabel": "Learn More"
+      },
+      {
+        "id": "prod-9",
+        "title": "Valves & Electrical",
+        "description": "Practical components supporting systems and site work.",
+        "imageUrl": "",
+        "ctaLabel": "Learn More"
+      }
+    ]
+  },
+  "directionSection": {
+    "tag": "Our Direction",
+    "headline": "More Than Supply, A Long-Term Partnership",
+    "items": [
+      {
+        "id": "dir-1",
+        "letter": "V",
+        "percentage": 100,
+        "title": "Vision",
+        "description": "To be a dependable supply partner for the teams building the places and infrastructure of tomorrow."
+      },
+      {
+        "id": "dir-2",
+        "letter": "M",
+        "percentage": 100,
+        "title": "Mission",
+        "description": "To provide practical access to quality industrial and project-related products through responsive service and consistent communication."
+      },
+      {
+        "id": "dir-3",
+        "letter": "O",
+        "percentage": 100,
+        "title": "Objectives",
+        "description": "Support project teams, build long-term relationships and keep sourcing aligned to project needs."
+      }
+    ]
+  },
+  "whySection": {
+    "tag": "Why Choose Us",
+    "headline": "Reliable Supply for Every Project",
+    "subtitle": "Four principles guide the way we work with every customer.",
+    "imageUrl": "",
+    "imagePlaceholder": "Photo: team or delivery (upload in admin)",
+    "principles": [
+      { "id": "why-1", "title": "Dependability", "description": "Products and answers you can plan around." },
+      { "id": "why-2", "title": "Responsiveness", "description": "Quick replies, because site decisions cannot wait." },
+      { "id": "why-3", "title": "Practical sourcing", "description": "The right product for the job, clearly specified." },
+      { "id": "why-4", "title": "Long-term relationships", "description": "We want to be your supplier on the next project too." }
+    ]
+  },
+  "clientsSection": {
+    "tag": "Our Clients",
+    "headline": "Trusted by Project Teams",
+    "clients": [
+      { "id": "cl-1", "name": "Client logo", "logoUrl": "" },
+      { "id": "cl-2", "name": "Client logo", "logoUrl": "" },
+      { "id": "cl-3", "name": "Client logo", "logoUrl": "" },
+      { "id": "cl-4", "name": "Client logo", "logoUrl": "" },
+      { "id": "cl-5", "name": "Client logo", "logoUrl": "" },
+      { "id": "cl-6", "name": "Client logo", "logoUrl": "" }
+    ]
+  },
+  "projectsSection": {
+    "tag": "Featured Projects",
+    "headline": "Proud to Be Part of Landmark Work",
+    "projects": [
+      { "id": "proj-1", "title": "Rooppur Nuclear Power Plant", "imageUrl": "", "wide": true, "gradient": "" },
+      { "id": "proj-2", "title": "Padma Bridge", "imageUrl": "", "wide": true, "gradient": "linear-gradient(135deg,#94B6DC,#202E65)" },
+      { "id": "proj-3", "title": "Gallery photo", "imageUrl": "", "wide": false },
+      { "id": "proj-4", "title": "Gallery photo", "imageUrl": "", "wide": false },
+      { "id": "proj-5", "title": "Gallery photo", "imageUrl": "", "wide": false },
+      { "id": "proj-6", "title": "Gallery photo", "imageUrl": "", "wide": false }
+    ]
+  },
+  "ctaBanner": {
+    "tag": "Get Started",
+    "headline": "Tell Us What You Need on Site",
+    "subtitle": "Send a list, a drawing or a rough idea. We will come back with sourcing options.",
+    "whatsappCtaText": "Chat on WhatsApp",
+    "quoteCtaText": "Send Quote Request"
+  },
+  "footer": {
+    "stayInTouchTitle": "Stay in Touch",
+    "stayInTouchText": "Leave your email and we will reach out.",
+    "copyrightText": "© 2026 HUMASHA GOODS WHOLESALERS LLC. All rights reserved.",
+    "noticeText": "Everything is editable in the admin panel."
+  }
+}
