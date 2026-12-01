@@ -2,18 +2,14 @@
 
 Official company website and integrated Admin Panel for **HUMASHA GOODS WHOLESALERS LLC** (Dubai, UAE).
 
-## Deploying to Cloudflare Pages via GitHub
+## Deploying to Cloudflare Workers via GitHub (Recommended)
 
-1. Extract the downloaded ZIP and push all files to your GitHub repository.
-2. In **Cloudflare Pages**, connect your GitHub repository with:
-   - **Framework preset:** `Vite` (or `None`)
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Environment variable (optional):** `NODE_VERSION` = `22`
-3. Cloudflare Pages and Workers automatically serve `/admin` via native SPA fallback (no `_redirects` file required; do not add a `/* /index.html 200` rule, as Cloudflare Workers rejects it with error `100324`).
-4. To publish edits made in `/admin` when hosted statically on Cloudflare Pages:
+1. Extract the downloaded ZIP and push all files (including `wrangler.jsonc` and `src/worker.ts`) to the root of your GitHub repository.
+2. In **Cloudflare Dashboard → Workers & Pages → your Worker (default name in `wrangler.jsonc`: `hgwl`) → Settings → Variables and Secrets**, click **Add**, choose **Secret**, name it `ADMIN_PASSWORD`, enter your desired password, and save/deploy.
+3. Optional: if your Cloudflare Worker name is different from `hgwl`, update `"name"` in `wrangler.jsonc` to match it.
+4. To publish edits made in `/admin`:
    - Click **Save Changes** in `/admin` (saves immediately in your browser for preview).
-   - Click **Export site-config.json** in the **GitHub & ZIP Export** tab and replace `public/site-config.json` in your GitHub repository—Cloudflare Pages will automatically rebuild and publish globally.
+   - Click **Export site-config.json** in the **GitHub & ZIP Export** tab and replace `public/site-config.json` in your GitHub repository—Cloudflare will automatically rebuild and publish globally.
 
 ## Full-Stack Mode (Node.js Hosting / Local Development)
 

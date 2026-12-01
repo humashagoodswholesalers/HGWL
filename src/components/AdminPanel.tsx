@@ -45,6 +45,7 @@ interface MediaFieldProps {
   value: string;
   accept?: string;
   isVideo?: boolean;
+  staticMode: boolean;
   token: string;
   onChange: (url: string) => void;
 }
@@ -93,6 +94,7 @@ const MediaUploadField: React.FC<MediaFieldProps> = ({
   value,
   accept = 'image/png,image/jpeg,image/webp,image/gif',
   isVideo = false,
+  staticMode,
   token,
   onChange,
 }) => {
@@ -110,9 +112,9 @@ const MediaUploadField: React.FC<MediaFieldProps> = ({
     setErr('');
     setUploading(true);
     try {
-      if (token === 'static-mode') {
+      if (staticMode) {
         if (isVideo) {
-          throw new Error('On static hosting (Cloudflare Pages), please paste a direct MP4 video URL above.');
+          throw new Error('On static hosting (Cloudflare), please paste a direct MP4 video URL above.');
         }
         const optimized = await compressImageDataUrl(file);
         onChange(optimized);
@@ -213,6 +215,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 }) => {
   const [authLoading, setAuthLoading] = useState(true);
   const [configured, setConfigured] = useState(true);
+  const [envManaged, setEnvManaged] = useState(false);
   const [staticMode, setStaticMode] = useState(false);
   const [token, setToken] = useState('');
   const [password, setPassword] = useState('');
@@ -237,9 +240,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setDraft(config);
   }, [config]);
 
-  useEffect(() => {
-    let active = true;
-    fetch('/api/admin/status')
+  const checkAuthStatus = () => {
+    setAuthLoading(true);
+    return fetch('/api/admin/status')
       .then(async (r) => {
         const ct = r.headers.get('content-type') || '';
         if (!r.ok || !ct.includes('application/json')) {
@@ -248,27 +251,28 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         return r.json();
       })
       .then((data) => {
-        if (!active) return;
-        setStaticMode(false);
+        setStaticMode(Boolean(data.staticMode));
         setConfigured(Boolean(data.configured));
+        setEnvManaged(Boolean(data.envManaged));
       })
       .catch(() => {
-        if (!active) return;
         setStaticMode(true);
+        setEnvManaged(false);
         setToken('static-mode');
       })
       .finally(() => {
-        if (active) setAuthLoading(false);
+        setAuthLoading(false);
       });
-    return () => {
-      active = false;
-    };
+  };
+
+  useEffect(() => {
+    checkAuthStatus();
   }, []);
 
   const loadInquiries = async (authToken: string) => {
     setInquiriesLoading(true);
     try {
-      if (authToken === 'static-mode') {
+      if (staticMode || authToken === 'static-mode') {
         const stored = JSON.parse(localStorage.getItem('hgw_offline_inquiries') || '[]');
         setInquiries(Array.isArray(stored) ? stored : []);
         return;
@@ -292,7 +296,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     if (token) {
       loadInquiries(token);
     }
-  }, [token]);
+  }, [token, staticMode]);
 
   const handleSetup = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -539,65 +543,97 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           <div className="mb-5 flex items-center gap-2.5 text-slate-900 dark:text-white">
             <Lock className="h-5 w-5 text-[#F0642D]" />
             <h2 className="text-xl font-bold">
-              {configured ? 'Admin Sign In' : 'Create Admin Password'}
+              {configured
+                ? 'Admin Sign In'
+                : envManaged
+                  ? 'Admin Password Required'
+                  : 'Create Admin Password'}
             </h2>
           </div>
 
-          <p className="mb-5 text-sm text-slate-600 dark:text-slate-300">
-            {configured
-              ? 'Enter your administrator password to edit site content, upload photos, and download the GitHub-ready ZIP.'
-              : 'First-time setup: choose a password to protect your Admin Panel. You can also set ADMIN_PASSWORD in your environment variables.'}
-          </p>
-
-          {authError && (
-            <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300">
-              {authError}
+          {!configured && envManaged ? (
+            <div className="space-y-4">
+              <p className="text-sm text-slate-600 dark:text-slate-300">
+                Your Admin Panel is locked. Set your password secret in Cloudflare Dashboard so you can sign in:
+              </p>
+              <ol className="list-decimal space-y-2 pl-5 text-sm text-slate-700 dark:text-slate-200">
+                <li>
+                  Open <strong>Cloudflare Dashboard</strong> → <strong>Workers &amp; Pages</strong> → <strong>hgwl</strong>.
+                </li>
+                <li>
+                  Go to <strong>Settings</strong> → <strong>Variables and Secrets</strong> → <strong>Add</strong>.
+                </li>
+                <li>
+                  Select <strong>Secret</strong>, name it <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs dark:bg-slate-800">ADMIN_PASSWORD</code>, enter your password, and click <strong>Deploy</strong>.
+                </li>
+              </ol>
+              <button
+                type="button"
+                onClick={checkAuthStatus}
+                className="w-full rounded-xl bg-[#2C4B8E] py-2.5 text-sm font-semibold text-white transition hover:bg-[#4172BE]"
+              >
+                Check Again
+              </button>
             </div>
+          ) : (
+            <>
+              <p className="mb-5 text-sm text-slate-600 dark:text-slate-300">
+                {configured
+                  ? 'Enter your administrator password to open the Admin Panel.'
+                  : 'First-time setup: choose a password to protect your Admin Panel.'}
+              </p>
+
+              {authError && (
+                <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300">
+                  {authError}
+                </div>
+              )}
+
+              <form onSubmit={configured ? handleLogin : handleSetup} className="space-y-4">
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Password
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder={configured ? 'Enter admin password' : 'Minimum 6 characters'}
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#2C4B8E] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  />
+                </div>
+
+                {!configured && (
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Confirm Password
+                    </label>
+                    <input
+                      type="password"
+                      required
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      placeholder="Repeat password"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#2C4B8E] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                    />
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={authSubmitting}
+                  className="w-full rounded-xl bg-[#2C4B8E] py-2.5 text-sm font-semibold text-white transition hover:bg-[#4172BE] disabled:opacity-60"
+                >
+                  {authSubmitting
+                    ? 'Please wait...'
+                    : configured
+                      ? 'Sign In'
+                      : 'Save Password & Open Admin'}
+                </button>
+              </form>
+            </>
           )}
-
-          <form onSubmit={configured ? handleLogin : handleSetup} className="space-y-4">
-            <div>
-              <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Password
-              </label>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder={configured ? 'Enter admin password' : 'Minimum 6 characters'}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#2C4B8E] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-              />
-            </div>
-
-            {!configured && (
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  Confirm Password
-                </label>
-                <input
-                  type="password"
-                  required
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Repeat password"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#2C4B8E] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-                />
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={authSubmitting}
-              className="w-full rounded-xl bg-[#2C4B8E] py-2.5 text-sm font-semibold text-white transition hover:bg-[#4172BE] disabled:opacity-60"
-            >
-              {authSubmitting
-                ? 'Please wait...'
-                : configured
-                  ? 'Sign In'
-                  : 'Save Password & Open Admin'}
-            </button>
-          </form>
         </div>
       </div>
     );
@@ -697,7 +733,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <ExternalLink className="h-3.5 w-3.5" />
             View Live Website
           </button>
-          {!staticMode && (
+          {token !== 'static-mode' && (
             <button
               type="button"
               onClick={() => setToken('')}
@@ -755,8 +791,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               </button>
             ) : (
               <a
-                href="/api/download-project-zip?v=5"
-                download="humasha-goods-cloudflare-ready-v5.zip"
+                href="/api/download-project-zip?v=6"
+                download="humasha-goods-cloudflare-ready-v6.zip"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 <Download className="h-3.5 w-3.5" />
@@ -886,6 +922,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     <MediaUploadField
                       label="Company Logo"
                       value={draft.brand.logoUrl}
+                      staticMode={staticMode}
                       token={token}
                       onChange={(logoUrl) =>
                         updateDraft((p) => ({
@@ -1150,6 +1187,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     value={draft.hero.videoUrl}
                     accept="video/mp4"
                     isVideo
+                    staticMode={staticMode}
                     token={token}
                     onChange={(videoUrl) =>
                       updateDraft((p) => ({
@@ -1238,6 +1276,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <MediaUploadField
                     label="About Section Photo (warehouse or site)"
                     value={draft.about.imageUrl}
+                    staticMode={staticMode}
                     token={token}
                     onChange={(imageUrl) =>
                       updateDraft((p) => ({
@@ -1664,6 +1703,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         <MediaUploadField
                           label="Product Photo"
                           value={prod.imageUrl}
+                          staticMode={staticMode}
                           token={token}
                           onChange={(imageUrl) =>
                             updateDraft((p) => {
@@ -1822,6 +1862,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <MediaUploadField
                     label="Why Choose Us Photo (team or delivery)"
                     value={draft.whySection.imageUrl}
+                    staticMode={staticMode}
                     token={token}
                     onChange={(imageUrl) =>
                       updateDraft((p) => ({
@@ -1941,6 +1982,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       <MediaUploadField
                         label="Client Logo"
                         value={cl.logoUrl}
+                        staticMode={staticMode}
                         token={token}
                         onChange={(logoUrl) =>
                           updateDraft((p) => {
@@ -2091,6 +2133,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       <MediaUploadField
                         label="Project Photo"
                         value={proj.imageUrl}
+                        staticMode={staticMode}
                         token={token}
                         onChange={(imageUrl) =>
                           updateDraft((p) => {
@@ -2259,8 +2302,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 <div className="mt-5 flex flex-wrap items-center gap-3">
                   {!staticMode && (
                     <a
-                      href="/api/download-project-zip?v=5"
-                      download="humasha-goods-cloudflare-ready-v5.zip"
+                      href="/api/download-project-zip?v=6"
+                      download="humasha-goods-cloudflare-ready-v6.zip"
                       className="inline-flex items-center gap-2 rounded-xl bg-[#2C4B8E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#4172BE]"
                     >
                       <Download className="h-4 w-4" />
