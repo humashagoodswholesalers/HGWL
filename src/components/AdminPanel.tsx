@@ -216,6 +216,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [authLoading, setAuthLoading] = useState(true);
   const [configured, setConfigured] = useState(true);
   const [envManaged, setEnvManaged] = useState(false);
+  const [kvConnected, setKvConnected] = useState(false);
   const [staticMode, setStaticMode] = useState(false);
   const [token, setToken] = useState('');
   const [password, setPassword] = useState('');
@@ -254,6 +255,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         setStaticMode(Boolean(data.staticMode));
         setConfigured(Boolean(data.configured));
         setEnvManaged(Boolean(data.envManaged));
+        setKvConnected(Boolean(data.kvConnected));
       })
       .catch(() => {
         setStaticMode(true);
@@ -391,7 +393,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       if (!res.ok) throw new Error(data.error || 'Failed to save changes.');
       onConfigSaved(data.config || draft);
       setDirty(false);
-      setSaveMessage('All changes saved to server.');
+      setSaveMessage(
+        kvConnected
+          ? 'All changes saved live to Cloudflare! Everyone can see the updates immediately.'
+          : 'All changes saved to server.',
+      );
     } catch (err) {
       setSaveError(err instanceof Error ? err.message : 'Save failed.');
     } finally {
@@ -770,6 +776,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            {kvConnected && !staticMode && (
+              <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                Live Cloud Storage
+              </span>
+            )}
             {staticMode && (
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 Cloudflare Static Mode
@@ -780,19 +791,19 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 Unsaved changes
               </span>
             )}
-            {staticMode ? (
+            {staticMode || kvConnected ? (
               <button
                 type="button"
                 onClick={handleExportJson}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 <FileJson className="h-3.5 w-3.5" />
-                Export site-config.json
+                Backup JSON
               </button>
             ) : (
               <a
-                href="/api/download-project-zip?v=7"
-                download="humasha-goods-cloudflare-ready-v7.zip"
+                href="/api/download-project-zip?v=8"
+                download="humasha-goods-cloudflare-ready-v8.zip"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 <Download className="h-3.5 w-3.5" />
@@ -2289,21 +2300,25 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <div className="space-y-6">
               <section className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#1b2030]">
                 <h2 className="text-base font-bold">
-                  {staticMode
-                    ? 'Publish Changes to Cloudflare Pages via GitHub'
-                    : 'Download GitHub-Ready Project ZIP'}
+                  {kvConnected
+                    ? 'Live Cloud Sync & Backup'
+                    : staticMode
+                      ? 'Publish Changes to Cloudflare via GitHub'
+                      : 'Download GitHub-Ready Project ZIP'}
                 </h2>
                 <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
-                  {staticMode
-                    ? 'You are editing on static hosting (Cloudflare Pages). Click Export site-config.json below and upload/replace public/site-config.json in your GitHub repository to publish your changes globally.'
-                    : 'Download the complete source code package including the public website, Admin Panel, Express backend, uploaded photos, and your current saved configuration. Ready to extract and push to GitHub or connect to Cloudflare Pages.'}
+                  {kvConnected
+                    ? 'Your site is connected to Cloudflare KV live storage. Every time you click Save Changes, your edits and uploaded photos publish immediately for all visitors—no GitHub upload needed. You can optionally export a JSON backup below.'
+                    : staticMode
+                      ? 'You are editing in static fallback mode. Click Export site-config.json below and upload/replace public/site-config.json in your GitHub repository to publish your changes globally.'
+                      : 'Download the complete source code package including the public website, Admin Panel, Express backend, uploaded photos, and your current saved configuration.'}
                 </p>
 
                 <div className="mt-5 flex flex-wrap items-center gap-3">
-                  {!staticMode && (
+                  {!staticMode && !kvConnected && (
                     <a
-                      href="/api/download-project-zip?v=7"
-                      download="humasha-goods-cloudflare-ready-v7.zip"
+                      href="/api/download-project-zip?v=8"
+                      download="humasha-goods-cloudflare-ready-v8.zip"
                       className="inline-flex items-center gap-2 rounded-xl bg-[#2C4B8E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#4172BE]"
                     >
                       <Download className="h-4 w-4" />
@@ -2314,7 +2329,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     type="button"
                     onClick={handleExportJson}
                     className={`inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition ${
-                      staticMode
+                      staticMode || kvConnected
                         ? 'bg-[#2C4B8E] text-white hover:bg-[#4172BE]'
                         : 'border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'
                     }`}

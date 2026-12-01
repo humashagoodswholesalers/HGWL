@@ -6,10 +6,8 @@ Official company website and integrated Admin Panel for **HUMASHA GOODS WHOLESAL
 
 1. Extract the downloaded ZIP and push all files (including `wrangler.jsonc` and `src/worker.ts`) to the root of your GitHub repository.
 2. In **Cloudflare Dashboard → Workers & Pages → your Worker (default name in `wrangler.jsonc`: `hgwl`) → Settings → Variables and Secrets**, click **Add**, choose **Secret**, name it `ADMIN_PASSWORD`, enter your desired password, and save/deploy.
-3. Optional: if your Cloudflare Worker name is different from `hgwl`, update `"name"` in `wrangler.jsonc` to match it.
-4. To publish edits made in `/admin`:
-   - Click **Save Changes** in `/admin` (saves immediately in your browser for preview).
-   - Click **Export site-config.json** in the **GitHub & ZIP Export** tab and replace `public/site-config.json` in your GitHub repository—Cloudflare will automatically rebuild and publish globally.
+3. `wrangler.jsonc` includes `"kv_namespaces": [{ "binding": "SITE_STORE" }]`, which automatically provisions a Cloudflare KV namespace on deploy so edits, uploaded photos, and visitor inquiries save **live directly from `/admin`** without any further GitHub uploads.
+4. Optional: if your Cloudflare Worker name is different from `hgwl`, update `"name"` in `wrangler.jsonc` to match it.
 
 ## Full-Stack Mode (Node.js Hosting / Local Development)
 

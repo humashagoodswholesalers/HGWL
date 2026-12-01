@@ -548,7 +548,7 @@ async function startServer() {
       const zipBuffer = await buildProjectZipBuffer();
       res.setHeader('Content-Type', 'application/zip');
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-      res.setHeader('Content-Disposition', 'attachment; filename="humasha-goods-cloudflare-ready-v7.zip"');
+      res.setHeader('Content-Disposition', 'attachment; filename="humasha-goods-cloudflare-ready-v8.zip"');
       res.setHeader('Content-Length', String(zipBuffer.length));
       res.send(zipBuffer);
     } catch (error) {

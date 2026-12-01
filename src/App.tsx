@@ -10,7 +10,7 @@ function isAdminPath(): boolean {
 
 async function fetchJsonSafe<T>(url: string): Promise<T | null> {
   try {
-    const res = await fetch(url);
+    const res = await fetch(url, { cache: 'no-store' });
     const ct = res.headers.get('content-type') || '';
     if (!res.ok || !ct.includes('application/json')) return null;
     return (await res.json()) as T;

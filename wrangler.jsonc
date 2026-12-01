@@ -6,6 +6,11 @@
   "build": {
     "command": "npm run build"
   },
+  "kv_namespaces": [
+    {
+      "binding": "SITE_STORE"
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
